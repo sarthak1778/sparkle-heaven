@@ -1,0 +1,7 @@
+# Reconstructed from the current public page set; not copied from the live deployment.
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /account.html
+Disallow: /cart.html
+Sitemap: https://sparkle-heaven-site.vercel.app/sitemap.xml
