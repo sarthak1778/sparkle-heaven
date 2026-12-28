@@ -1,0 +1,8 @@
+﻿{
+    "mcpServers":  {
+                       "sparkle-heaven":  {
+                                              "type":  "http",
+                                              "url":  "https://sparkle-heaven-site.vercel.app/api/mcp"
+                                          }
+                   }
+}
