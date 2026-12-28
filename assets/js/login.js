@@ -13,6 +13,15 @@
     "index.html": "index.html"
   };
 
+  // "ADMIN" is a username alias for the shop admin account, so the owner can sign in without typing
+  // the full address. Any other value is passed through untouched.
+  var USERNAME_ALIASES = { admin: "sparkleheavenaccessories@gmail.com" };
+
+  function resolveSignInEmail(value) {
+    var raw = String(value || "").trim();
+    return USERNAME_ALIASES[raw.toLowerCase()] || raw;
+  }
+
   var params = new URLSearchParams(window.location.search);
   var requestedNext = (params.get("next") || "").toLowerCase();
   var nextUrl = ALLOWED_NEXT[requestedNext] || "account.html";
@@ -112,7 +121,7 @@
         tabsHtml +
         '<form id="auth-form" novalidate>' +
           signupFields +
-          '<div class="field"><label for="auth-email">Email</label><input id="auth-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>' +
+          '<div class="field"><label for="auth-email">Email or username</label><input id="auth-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>' +
           '<div class="field"><label for="auth-password">Password</label><input id="auth-password" name="password" type="password" autocomplete="' + (mode === "signup" ? "new-password" : "current-password") + '" required placeholder="Your password"></div>' +
           '<button class="btn btn-primary btn-block" type="submit" id="auth-submit">' + submitLabel + '</button>' +
           '<p class="form-msg" id="auth-msg" hidden></p>' +
@@ -154,7 +163,7 @@
         var phone = (document.getElementById("auth-phone").value || "").trim();
         op = db.signUp(email, password, name, phone);
       } else {
-        op = db.signIn(email, password);
+        op = db.signIn(resolveSignInEmail(email), password);
       }
 
       op.then(function (prof) {
