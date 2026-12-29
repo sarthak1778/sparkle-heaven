@@ -1,0 +1,21 @@
+{
+  "name": "makerdesk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MakerDesk - a custom-order desk for handmade sellers. Claude writes the spec and the quote over MCP; the app hosts the customer approval page and keeps the record. No AI inside.",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "smoke": "node scripts/smoke.mjs",
+    "seed": "node scripts/seed-demo.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4"
+  }
+}
